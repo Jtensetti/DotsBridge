@@ -1,0 +1,50 @@
+# DotsBridge example configuration. Copy to config.toml (git-ignored).
+# Secrets are NEVER written here: each *_env key names an environment variable
+# (or NAME_FILE pointing at a file, e.g. a Docker secret).
+
+[bridge]
+database = "data/dotsbridge.sqlite3"
+backend = "mock"            # mock | gmail | slack
+job_timeout_seconds = 1800
+max_attempts = 5
+max_body_chars = 4000
+rate_limit_per_hour = 20
+max_open_jobs_per_sender = 3
+kill_switch_file = "data/KILL"   # create this file to stop all sending/publishing
+retention_hours = 72
+poll_seconds = 15
+
+[owner]
+matrix_ids = ["@you:example.org"]   # full Matrix user IDs allowed to task the Dot
+
+[matrix]
+homeserver = "https://matrix.example.org"
+user_id = "@dotsbridge:example.org"   # dedicated bot account
+device_id = "DOTSBRIDGE"
+access_token_env = "DOTSBRIDGE_MATRIX_TOKEN"
+e2ee = true                            # needs the [e2ee] extra (python-olm); otherwise encrypted rooms fail closed
+store_path = "data/matrix-store"
+store_key_env = "DOTSBRIDGE_MATRIX_STORE_KEY"
+
+[gmail]
+owner_address = "you@gmail.com"        # must be your ChatGPT sign-in address
+dot_address = "you@dotmail.com"
+mode = "draft"                         # draft: you press Send in Gmail; send: only after a passing live test
+client_id_env = "DOTSBRIDGE_GMAIL_CLIENT_ID"
+client_secret_env = "DOTSBRIDGE_GMAIL_CLIENT_SECRET"
+refresh_token_env = "DOTSBRIDGE_GMAIL_REFRESH_TOKEN"
+
+[slack]
+user_token_env = "DOTSBRIDGE_SLACK_USER_TOKEN"   # xoxp- user token of YOUR Slack app (chat:write, im:write, im:history)
+owner_user_id = "U00000000"
+dot_user_id = "U00000001"                        # your Dot's Slack member ID
+
+[activitypub]
+enabled = false
+domain = "bridge.example.org"
+username = "dot"
+display_name = "DotsBridge (AI assistant)"
+listen_host = "0.0.0.0"
+listen_port = 8080
+private_key_file = "data/ap-key.pem"
+auto_accept_follows = true

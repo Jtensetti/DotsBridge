@@ -16,3 +16,17 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: python -m pytest -q
       - run: dotsbridge demo
+  matrix-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libolm-dev cmake
+      - run: pip install -e ".[dev,e2ee]" matrix-synapse && python -c "import olm"
+      - name: Real Synapse homeserver + Matrix adapter (plain and E2EE)
+        run: |
+          eval "$(scripts/synapse-test.sh /tmp/synapse)"
+          python -m pytest -q -m synapse -rs
+          python -m pytest -q -m synapse -rs | grep -q "3 passed"
