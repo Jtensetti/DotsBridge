@@ -1225,3 +1225,20 @@
 2026-12-16 18:24:06,375 - synapse.access.http.8008 - 643 - INFO - GET-372 - 127.0.0.1 - 8008 - {@fdotbot609f93:localhost} Processed request: 0.009sec/0.000sec ru=(0.000sec, 0.000sec) db=(0.002sec/0.002sec/18) 3945B 200 "GET /_matrix/client/v3/sync?since=s144_45_0_1_1_1_5_26_0_1_1_1_1_1&full_state=false&timeout=200 HTTP/1.1" "Python/3.13 aiohttp/3.14.5" [0 dbevts]
 2026-12-16 18:24:06,393 - synapse.federation.sender - 673 - INFO - process_event_queue_for_federation-102 - Unexpectedly did not have cached prev group for $-LFC5vx2AZNJenie8HwGFVgQpa94SD2z9G2v9GjpkKg
 2026-12-16 18:24:06,394 - synapse.access.http.8008 - 643 - INFO - POST-373 - 127.0.0.1 - 8008 - {@fdotbot609f93:localhost} Processed request: 0.015sec/0.001sec ru=(0.000sec, 0.001sec) db=(0.001sec/0.001sec/7) 2B 200 "POST /_matrix/client/v3/rooms/!9-rxRZOH3twlumaFgQh_8j4MuakG3bNn2fx3PHBMnrk/leave HTTP/1.1" "Python/3.13 aiohttp/3.14.5" [0 dbevts]
+2026-12-16 18:24:30,490 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-9 - Rotating notifications
+2026-12-16 18:24:30,490 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-9 - Rotating notifications up to: 147
+2026-12-16 18:24:30,491 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-9 - Rotating notifications, handling 8 rows
+2026-12-16 18:24:30,492 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-9 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:24:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-9 - Dropped 0 items from caches
+2026-12-16 18:24:30,519 - synapse.handlers.presence - 1049 - INFO - persist_presence_changes-3 - Persisting 7 unpersisted presence updates
+2026-12-16 18:24:30,530 - synapse.storage.databases.main.metrics - 401 - INFO - generate_user_daily_visits-0 - Calling _generate_user_daily_visits
+2026-12-16 18:25:00,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-10 - Rotating notifications
+2026-12-16 18:25:00,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-10 - Rotating notifications up to: 147
+2026-12-16 18:25:00,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-10 - Rotating notifications, handling 0 rows
+2026-12-16 18:25:00,489 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-10 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:25:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-10 - Dropped 0 items from caches
+2026-12-16 18:25:30,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-11 - Rotating notifications
+2026-12-16 18:25:30,488 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-11 - Rotating notifications up to: 147
+2026-12-16 18:25:30,488 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-11 - Rotating notifications, handling 0 rows
+2026-12-16 18:25:30,489 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-11 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:25:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-11 - Dropped 0 items from caches

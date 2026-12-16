@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-e2ee = ["matrix-nio[e2e]>=0.24,<0.30"]
+e2ee = ["matrix-nio[e2e]>=0.24,<0.30", "python-olm>=3.2.16"]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-aiohttp>=1.0"]
 
 [project.scripts]
