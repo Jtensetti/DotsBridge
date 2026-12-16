@@ -7,10 +7,10 @@ Updated 2026-12-16. "Tested" means a real counterpart was exercised. "Static" me
 | Channel | Status | Notes |
 | --- | --- | --- |
 | Slack DM (owner's user token) | **Planned live test** | Official Slack Web API, posting as the owner. Not yet known: whether the Dot treats app-posted owner messages like typed ones. |
-| Dotmail via Gmail API (send) | **Planned live test** | The documented rule (owner sender, SPF/DKIM/DMARC) is met by Gmail itself. Not yet known: the Dotmail DKIM domain, and in-thread reply behaviour. |
+| Dotmail via Gmail API (send) | **Tested live 2026-12-16** | API-sent mail from the owner's Gmail was accepted. The Dot answered in the same thread after 49 s, with In-Reply-To set to our message. Gmail reported DKIM pass for `@dotmail.com` and DMARC pass (p=REJECT); the Dot sends through Cloudflare Email. The bridge's verification code accepted the real reply and rejected forged variants. [Evidence](../evidence/live-gmail-2026-12-16-db-live0001.json). |
 | Dotmail via Gmail draft | **Fallback** | The owner presses Send. This works whenever manual email works. |
 
-Nothing above has been run against a real Dot. Doing so needs the owner's consent and accounts ([#4](https://github.com/Jtensetti/DotsBridge/issues/4)).
+The Slack path has not been run live. The full chain from Matrix to the Dot and back in one process, using the owner's own OAuth client, is the next step for the owner ([#4](https://github.com/Jtensetti/DotsBridge/issues/4)).
 
 ## Matrix
 

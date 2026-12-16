@@ -63,8 +63,11 @@ def auth_verdict(headers: dict[str, str], dot_address: str, auth_domain: str = "
 def strip_quoted(text: str) -> str:
     """Drop the quoted original from a reply (">" lines and the "On ... wrote:" tail)."""
     out = []
-    for line in text.splitlines():
-        if re.match(r"^\s*On .{3,200} wrote:\s*$", line) or re.match(r"^-{2,}\s*Original Message", line, re.I):
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        joined = line + " " + (lines[i + 1] if i + 1 < len(lines) else "")
+        if re.match(r"^\s*On .{3,200} wrote:\s*$", line) or re.match(r"^-{2,}\s*Original Message", line, re.I) \
+                or (re.match(r"^\s*On \S", line) and re.match(r"^\s*On .{3,300} wrote:\s*$", joined)):
             break
         if line.lstrip().startswith(">"):
             continue
@@ -266,7 +269,12 @@ class GmailBackend:
 
 
 def _headers(msg: dict) -> dict[str, str]:
-    return {h["name"].lower(): h["value"] for h in (msg.get("payload") or {}).get("headers", [])}
+    """First occurrence wins. Gmail prepends its own Authentication-Results at the top; a sender
+    can append a fake one further down, which must never override Gmail's verdict."""
+    out: dict[str, str] = {}
+    for h in (msg.get("payload") or {}).get("headers", []):
+        out.setdefault(h["name"].lower(), h["value"])
+    return out
 
 
 def oauth_consent_flow(cfg: GmailConfig) -> int:

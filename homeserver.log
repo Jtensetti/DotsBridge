@@ -1609,3 +1609,69 @@
 2026-12-16 18:43:30,488 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-47 - Rotating notifications, handling 0 rows
 2026-12-16 18:43:30,489 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-47 - Rotating notifications, deleted 0 push actions
 2026-12-16 18:43:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-47 - Dropped 0 items from caches
+2026-12-16 18:44:00,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-48 - Rotating notifications
+2026-12-16 18:44:00,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-48 - Rotating notifications up to: 205
+2026-12-16 18:44:00,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-48 - Rotating notifications, handling 0 rows
+2026-12-16 18:44:00,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-48 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:44:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-48 - Dropped 0 items from caches
+2026-12-16 18:44:30,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-49 - Rotating notifications
+2026-12-16 18:44:30,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-49 - Rotating notifications up to: 205
+2026-12-16 18:44:30,490 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-49 - Rotating notifications, handling 0 rows
+2026-12-16 18:44:30,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-49 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:44:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-49 - Dropped 0 items from caches
+2026-12-16 18:44:30,529 - synapse.storage.databases.main.metrics - 401 - INFO - generate_user_daily_visits-4 - Calling _generate_user_daily_visits
+2026-12-16 18:45:00,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-50 - Rotating notifications
+2026-12-16 18:45:00,488 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-50 - Rotating notifications up to: 205
+2026-12-16 18:45:00,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-50 - Rotating notifications, handling 0 rows
+2026-12-16 18:45:00,489 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-50 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:45:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-50 - Dropped 0 items from caches
+2026-12-16 18:45:30,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-51 - Rotating notifications
+2026-12-16 18:45:30,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-51 - Rotating notifications up to: 205
+2026-12-16 18:45:30,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-51 - Rotating notifications, handling 0 rows
+2026-12-16 18:45:30,489 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-51 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:45:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-51 - Dropped 0 items from caches
+2026-12-16 18:46:00,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-52 - Rotating notifications
+2026-12-16 18:46:00,490 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-52 - Rotating notifications up to: 205
+2026-12-16 18:46:00,490 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-52 - Rotating notifications, handling 0 rows
+2026-12-16 18:46:00,491 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-52 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:46:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-52 - Dropped 0 items from caches
+2026-12-16 18:46:30,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-53 - Rotating notifications
+2026-12-16 18:46:30,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-53 - Rotating notifications up to: 205
+2026-12-16 18:46:30,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-53 - Rotating notifications, handling 0 rows
+2026-12-16 18:46:30,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-53 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:46:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-53 - Dropped 0 items from caches
+2026-12-16 18:47:00,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-54 - Rotating notifications
+2026-12-16 18:47:00,488 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-54 - Rotating notifications up to: 205
+2026-12-16 18:47:00,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-54 - Rotating notifications, handling 0 rows
+2026-12-16 18:47:00,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-54 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:47:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-54 - Dropped 0 items from caches
+2026-12-16 18:47:30,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-55 - Rotating notifications
+2026-12-16 18:47:30,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-55 - Rotating notifications up to: 205
+2026-12-16 18:47:30,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-55 - Rotating notifications, handling 0 rows
+2026-12-16 18:47:30,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-55 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:47:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-55 - Dropped 0 items from caches
+2026-12-16 18:48:00,489 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-56 - Rotating notifications
+2026-12-16 18:48:00,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-56 - Rotating notifications up to: 205
+2026-12-16 18:48:00,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-56 - Rotating notifications, handling 0 rows
+2026-12-16 18:48:00,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-56 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:48:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-56 - Dropped 0 items from caches
+2026-12-16 18:48:30,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-57 - Rotating notifications
+2026-12-16 18:48:30,489 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-57 - Rotating notifications up to: 205
+2026-12-16 18:48:30,489 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-57 - Rotating notifications, handling 0 rows
+2026-12-16 18:48:30,490 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-57 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:48:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-57 - Dropped 0 items from caches
+2026-12-16 18:49:00,488 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-58 - Rotating notifications
+2026-12-16 18:49:00,488 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-58 - Rotating notifications up to: 205
+2026-12-16 18:49:00,488 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-58 - Rotating notifications, handling 0 rows
+2026-12-16 18:49:00,488 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-58 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:49:00,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-58 - Dropped 0 items from caches
+2026-12-16 18:49:30,490 - synapse.storage.databases.main.event_push_actions - 1236 - INFO - event_push_action_stream_orderings-2 - Searching for stream ordering 1 month ago
+2026-12-16 18:49:30,491 - synapse.storage.databases.main.event_push_actions - 1240 - INFO - event_push_action_stream_orderings-2 - Found stream ordering 1 month ago: it's 2
+2026-12-16 18:49:30,491 - synapse.storage.databases.main.event_push_actions - 1243 - INFO - event_push_action_stream_orderings-2 - Searching for stream ordering 1 day ago
+2026-12-16 18:49:30,491 - synapse.storage.databases.main.event_push_actions - 1247 - INFO - event_push_action_stream_orderings-2 - Found stream ordering 1 day ago: it's 2
+2026-12-16 18:49:30,492 - synapse.storage.databases.main.event_push_actions - 1390 - INFO - rotate_notifs-59 - Rotating notifications
+2026-12-16 18:49:30,493 - synapse.storage.databases.main.event_push_actions - 1632 - INFO - rotate_notifs-59 - Rotating notifications up to: 205
+2026-12-16 18:49:30,493 - synapse.storage.databases.main.event_push_actions - 1718 - INFO - rotate_notifs-59 - Rotating notifications, handling 0 rows
+2026-12-16 18:49:30,494 - synapse.storage.databases.main.event_push_actions - 1803 - INFO - rotate_notifs-59 - Rotating notifications, deleted 0 push actions
+2026-12-16 18:49:30,515 - synapse.util.caches.lrucache - 220 - INFO - LruCache._expire_old_entries-59 - Dropped 0 items from caches
+2026-12-16 18:49:30,530 - synapse.storage.databases.main.metrics - 401 - INFO - generate_user_daily_visits-5 - Calling _generate_user_daily_visits

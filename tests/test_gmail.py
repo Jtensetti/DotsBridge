@@ -153,3 +153,47 @@ def test_auth_verdict():
 def test_strip_quoted():
     assert strip_quoted("Hi\n\nOn Mon, 1 Jan 2026 at 10:00, Owner <o@x> wrote:\n> old\n> older") == "Hi"
     assert strip_quoted("a\n> b\nc") == "a\nc"
+
+
+async def test_appended_fake_authentication_results_cannot_override_gmail(setup, gmail):
+    fake, make = gmail
+    bridge, adapter, _, _ = setup(backend=make())
+    await bridge.handle(env("task"))
+    await bridge.tick()
+    m = fake.dot_reply(thread_of(bridge), "FORGED: appended header",
+                       auth="mx.google.com; dkim=fail header.i=@dotmail.com; dmarc=fail header.from=dotmail.com")
+    m["payload"]["headers"].append({"name": "Authentication-Results", "value": GOOD_AUTH})  # attacker-supplied
+    await bridge.tick()
+    assert not any("FORGED" in t for _, t in adapter.sent)
+    assert bridge.store.jobs()[0].state == JobState.AWAITING_REPLY
+
+
+def test_live_dotmail_reply_shape():
+    """Headers and body shape recorded from the live round trip on 2026-12-16 (redacted:
+    signatures and owner address removed). Guards the parser against the real format."""
+    from dotsbridge.backends.gmail import GmailBackend, _headers
+    from dotsbridge.config import GmailConfig
+    from fake_gmail import b64
+    real_auth = ("mx.google.com;\r\n       dkim=pass header.i=@dotmail.com header.s=cf-bounce header.b=X;\r\n"
+                 "       dkim=pass header.i=@cloudflare-smtp.com header.s=cf2024-1 header.b=Y;\r\n"
+                 "       spf=pass (google.com: domain of bounce@cf-bounce.dotmail.com designates 104.30.16.16 as "
+                 "permitted sender) smtp.mailfrom=bounce@cf-bounce.dotmail.com;\r\n"
+                 "       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dotmail.com")
+    ours = {"id": "a", "labelIds": ["SENT"], "internalDate": "1", "payload": {"headers": [
+        {"name": "From", "value": "Owner <owner@gmail.com>"}, {"name": "Subject", "value": "[DotsBridge] db-live0001"},
+        {"name": "Message-Id", "value": "<CAD2@mail.gmail.com>"}]}}
+    body = "PONG\r\n\r\n---\r\nDet här mejlet skickades av en dot, en personlig assistent i ChatGPT.\r\n\r\n" \
+           "On Wed, 16 Dec 2026 12:43:32 -0500, Owner <owner@gmail.com>\r\nwrote:\r\n> DotsBridge live test"
+    reply = {"id": "b", "labelIds": ["INBOX"], "internalDate": "2", "payload": {"mimeType": "multipart/alternative",
+             "headers": [{"name": "Authentication-Results", "value": real_auth},
+                         {"name": "From", "value": "frippe <frippe@dotmail.com>"},
+                         {"name": "In-Reply-To", "value": "<CAD2@mail.gmail.com>"},
+                         {"name": "References", "value": "<CAD2@mail.gmail.com>"}],
+             "parts": [{"mimeType": "text/plain", "body": {"data": b64(body)}}]}}
+    b = GmailBackend(GmailConfig(owner_address="owner@gmail.com", dot_address="frippe@dotmail.com"), "x", "y", "z")
+    from dotsbridge.store import Job, JobState
+    job = Job("j", "db-live0001", "task", "matrix", "!r", "$e", "@o:x", "", JobState.AWAITING_REPLY, 1, 0, 0, {},
+              None, None, 0, 0)
+    r = b._reply_in_thread(job, {"id": "t", "messages": [ours, reply]})
+    assert r.verified and r.body.startswith("PONG")
+    assert "wrote:" not in r.body and "DotsBridge live test" not in r.body
