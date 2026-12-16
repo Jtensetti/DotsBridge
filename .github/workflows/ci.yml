@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
-      - run: python -m pytest -q
+      - name: Independent ActivityPub implementation for signature interop tests
+        run: pip install bovine
+      - run: python -m pytest -q -rs
       - run: dotsbridge demo
   matrix-integration:
     runs-on: ubuntu-latest
