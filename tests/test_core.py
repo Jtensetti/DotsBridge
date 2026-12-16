@@ -318,14 +318,16 @@ async def test_audit_log_has_no_message_bodies_and_retention_purges(setup):
 def test_no_credentials_in_repository():
     import pathlib
     import re
+    import subprocess
     root = pathlib.Path(__file__).resolve().parents[1]
     pattern = re.compile(r"(syt_[A-Za-z0-9]{10,}|xox[bpa]-[0-9A-Za-z-]{10,}|ya29\.[0-9A-Za-z_-]{20,}"
                          r"|-----BEGIN (RSA )?PRIVATE KEY-----|GOCSPX-[0-9A-Za-z_-]{10,})")
-    offenders = []
-    for p in root.rglob("*"):
-        if p.is_file() and ".git" not in p.parts and p.suffix in {".py", ".toml", ".md", ".yml", ".yaml", ".json", ".env", ""}:
-            if p.name == "test_core.py":
-                continue
-            if pattern.search(p.read_text(errors="ignore")):
-                offenders.append(str(p))
+    try:  # tracked files only: what would be published
+        files = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True,
+                               check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        files = [str(p.relative_to(root)) for p in root.rglob("*")
+                 if p.is_file() and not {".git", ".venv", "venv", "site-packages"} & set(p.parts)]
+    offenders = [f for f in files if f != "tests/test_core.py" and (root / f).is_file()
+                 and pattern.search((root / f).read_text(errors="ignore"))]
     assert offenders == []
