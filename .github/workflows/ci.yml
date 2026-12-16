@@ -32,3 +32,9 @@ jobs:
           eval "$(scripts/synapse-test.sh /tmp/synapse)"
           python -m pytest -q -m synapse -rs
           python -m pytest -q -m synapse -rs | grep -q "3 passed"
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t dotsbridge .
+      - run: docker run --rm --read-only --tmpfs /tmp dotsbridge demo

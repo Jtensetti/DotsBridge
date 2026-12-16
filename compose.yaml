@@ -1,0 +1,24 @@
+# docker compose run --rm demo      -> mock end-to-end demo
+# docker compose up -d bridge       -> real bridge (needs ./config.toml and ./.env, both git-ignored)
+services:
+  bridge:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config.toml:/config/config.toml:ro
+      - dotsbridge-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:8080:8080"   # ActivityPub; put a TLS reverse proxy in front
+  demo:
+    build: .
+    profiles: [demo]
+    command: ["demo"]
+    read_only: true
+    tmpfs: [/tmp]
+volumes:
+  dotsbridge-data:
