@@ -1,5 +1,38 @@
 # DotsBridge
 
+Chat with your OpenAI Dot from Matrix: write in a private room and the Dot's answer comes back in the same room. Optionally, the Dot can answer ActivityPub mentions, but only after the owner approves each one twice.
+
+## Status
+
+| Part | State | Evidence |
+| --- | --- | --- |
+| Core: policy, durable queue, retries, restarts, kill switch | **Working** | `pytest` (CI) |
+| Matrix adapter, plain and E2EE DMs | **Working against a real Synapse 1.167** | `tests/test_matrix_synapse.py` (CI job `matrix-integration`) |
+| Dot via Dotmail (owner's Gmail API) | **Implemented, live round trip not yet run** | fake-Gmail tests; needs owner consent ([#4](../../issues/4)) |
+| Dot via Slack DM (owner's Slack app) | **Implemented, live round trip not yet run** | fake-Slack tests; needs owner consent ([#4](../../issues/4)) |
+| ActivityPub actor, signed inbox, approval-gated replies | **Working between two instances; signatures cross-verified with bovine** | `tests/test_activitypub.py`, `tests/test_interop_bovine.py`; a real third-party server is still to do ([#5](../../issues/5)) |
+| Nolto.social | **Blocked on a live test**: compatible according to static analysis | [docs/interop.md](docs/interop.md) ([#6](../../issues/6)) |
+
+A mock is never evidence of live support. See [docs/interop.md](docs/interop.md) for what has been tested and what is still planned.
+
+## Quick start
+
+```sh
+pip install -e ".[dev]"        # Python 3.12+; add ,e2ee for encrypted Matrix rooms (needs libolm)
+dotsbridge demo                # mock end-to-end demo
+python -m pytest -q            # unit and fake-server tests
+eval "$(scripts/synapse-test.sh /tmp/synapse)" && python -m pytest -q -m synapse   # real homeserver
+docker compose run --rm demo   # same demo in Docker
+```
+
+Real deployment: [docs/setup.md](docs/setup.md). Security: [THREAT_MODEL.md](THREAT_MODEL.md). Feasibility: [docs/feasibility.md](docs/feasibility.md).
+
+In the Matrix DM, any text is a task. Commands: `!status`, `!cancel <job>`, `!approve <item> [instruction]`, `!dismiss <item>`, `!publish <item>`, `!pause`, `!resume`, `!help`.
+
+---
+
+# Specification
+
 An open, self-hostable gateway connecting OpenAI Dots to Matrix, ActivityPub and Nolto.social, without coupling the external identity to an AI vendor.
 
 ## Mission for Claude, Gemini and other contributors

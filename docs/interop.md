@@ -1,0 +1,39 @@
+# Interoperability status: tested vs planned
+
+Updated 2026-12-16. "Tested" means a real counterpart was exercised. "Static" means only code or documentation was compared.
+
+## Dot (OpenAI)
+
+| Channel | Status | Notes |
+| --- | --- | --- |
+| Slack DM (owner's user token) | **Planned live test** | Official Slack Web API, posting as the owner. Not yet known: whether the Dot treats app-posted owner messages like typed ones. |
+| Dotmail via Gmail API (send) | **Planned live test** | The documented rule (owner sender, SPF/DKIM/DMARC) is met by Gmail itself. Not yet known: the Dotmail DKIM domain, and in-thread reply behaviour. |
+| Dotmail via Gmail draft | **Fallback** | The owner presses Send. This works whenever manual email works. |
+
+Nothing above has been run against a real Dot. Doing so needs the owner's consent and accounts ([#4](https://github.com/Jtensetti/DotsBridge/issues/4)).
+
+## Matrix
+
+| Counterpart | Status |
+| --- | --- |
+| Synapse 1.167 (local, CI) | **Tested**: DM round trip, E2EE round trip, invite rejection, group-room refusal, restart without replay, fail-closed |
+| matrix.nolto.social | **Static**: discovery answers; spec ≤ v1.17; `io.element.e2ee_forced.private`. Needs federation from the bot's homeserver and a Nolto account. |
+
+## ActivityPub
+
+| Counterpart | Status |
+| --- | --- |
+| Second DotsBridge instance over HTTP | **Tested**: Follow/Accept/Undo, mention → approve → publish → delivery, rejection cases |
+| bovine 0.5 (independent implementation) | **Tested**: HTTP signatures verified in both directions |
+| Mastodon, GoToSocial or another live server | **Blocked here**: the build environment has no public HTTPS domain, and Docker Hub and Codeberg are unreachable. Reproduce: deploy behind TLS, follow `@dot@your.domain` from Mastodon, mention it, then `!approve` and `!publish`. Record the result here. |
+
+## Nolto.social
+
+Investigated against `Jtensetti/fediverse-career-nexus` @ `b019967` and live discovery endpoints.
+
+- **ActivityPub (static: compatible).** Nolto signs and requires `(request-target) host date digest` with `rsa-sha256`, a SHA-256 Digest and a ±5 min Date window, which is exactly what DotsBridge sends and accepts. Its key IDs are `…/functions/v1/actor/<user>#main-key`, which DotsBridge resolves. Nolto accepts `Service` actors. Nolto's own docs record signed exchanges with an independent server as **unverified**.
+- **Matrix (static).** `@name:nolto.social` accounts exist with forced E2EE, which DotsBridge supports. Federation with an outside homeserver is not yet verified by Nolto.
+- **Mastodon client API subset.** Public posts and replies only; no DMs or notifications. Not needed as long as ActivityPub or Matrix works.
+- **Policy.** No published bot or automation policy. The operator has to decide (#6).
+
+**Blocker for claiming support:** a real Nolto profile must follow, mention and receive an approved reply from a publicly reachable DotsBridge actor, or exchange a Matrix DM with the bridge. That needs a deployed bridge and a consenting Nolto account.

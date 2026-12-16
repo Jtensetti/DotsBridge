@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Owner-authorized gateway between Matrix/ActivityPub and an OpenAI Dot"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
   "aiohttp>=3.9,<4",
   "cryptography>=42",
