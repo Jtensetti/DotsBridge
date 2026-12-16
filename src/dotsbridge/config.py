@@ -68,6 +68,7 @@ class GmailConfig:
     client_secret_env: str = "DOTSBRIDGE_GMAIL_CLIENT_SECRET"
     refresh_token_env: str = "DOTSBRIDGE_GMAIL_REFRESH_TOKEN"
     subject_prefix: str = "[DotsBridge]"
+    dot_auth_domain: str = ""  # DKIM/DMARC domain of the Dot; defaults to the dot_address domain
     api_base: str = "https://gmail.googleapis.com"
     token_url: str = "https://oauth2.googleapis.com/token"
 
