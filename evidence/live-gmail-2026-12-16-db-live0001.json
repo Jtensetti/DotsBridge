@@ -1,0 +1,23 @@
+{
+  "test": "dot-round-trip",
+  "date": "2026-12-16T17:43:32Z",
+  "consent": "owner approved in chat on 2026-12-16 (one harmless probe)",
+  "channel": "Dotmail via the Gmail API (owner's own account; sent through the Gmail API connector, Received: by gmailapi.google.com with HTTPREST)",
+  "owner": "***@gmail.com",
+  "dot": "***@dotmail.com",
+  "correlation_id": "db-live0001",
+  "probe": "asked the Dot to reply with just PONG",
+  "result": "verified_reply",
+  "latency_s": 49,
+  "reply_in_same_thread": true,
+  "reply_in_reply_to_matches_probe_message_id": true,
+  "authentication_results": {"by": "mx.google.com", "dkim": "pass header.i=@dotmail.com (plus cloudflare-smtp.com)", "spf": "pass (cf-bounce.dotmail.com, Cloudflare Email)", "dmarc": "pass p=REJECT header.from=dotmail.com"},
+  "verified_by": "dotsbridge.backends.gmail.GmailBackend._reply_in_thread on the real messages (local replay)",
+  "provenance": "dkim+dmarc pass",
+  "reply_first_line_is_pong": true,
+  "reply_chars_after_quote_stripping": 79,
+  "ai_disclosure_line_present": true,
+  "negative_checks_on_real_headers": {"from_changed": "ignored", "in_reply_to_changed": "rejected", "authentication_results_not_from_gmail": "rejected"},
+  "finding": "parser kept the LAST Authentication-Results header; fixed to first-occurrence (Gmail's own) in the same PR",
+  "not_exercised": "the bridge's own OAuth client and the full Matrix -> bridge -> Dot -> Matrix chain in one process"
+}

@@ -8,8 +8,8 @@ Chat with your OpenAI Dot from Matrix: write in a private room and the Dot's ans
 | --- | --- | --- |
 | Core: policy, durable queue, retries, restarts, kill switch | **Working** | `pytest` (CI) |
 | Matrix adapter, plain and E2EE DMs | **Working against a real Synapse 1.167** | `tests/test_matrix_synapse.py` (CI job `matrix-integration`) |
-| Dot via Dotmail (owner's Gmail API) | **Implemented, live round trip not yet run** | fake-Gmail tests; needs owner consent ([#4](../../issues/4)) |
-| Dot via Slack DM (owner's Slack app) | **Implemented, live round trip not yet run** | fake-Slack tests; needs owner consent ([#4](../../issues/4)) |
+| Dot via Dotmail (owner's Gmail API) | **Live round trip verified 2026-12-16** (49 s, DKIM/DMARC pass, in-thread) | [evidence](evidence/live-gmail-2026-12-16-db-live0001.json); full Matrix→Dot→Matrix chain with your own OAuth client: [docs/setup.md](docs/setup.md) |
+| Dot via Slack DM (owner's Slack app) | **Does not work live** (tested 2026-12-17): the Dot ignores messages posted through an app | [evidence](evidence/live-slack-2026-12-17.json) |
 | ActivityPub actor, signed inbox, approval-gated replies | **Working between two instances; signatures cross-verified with bovine** | `tests/test_activitypub.py`, `tests/test_interop_bovine.py`; a real third-party server is still to do ([#5](../../issues/5)) |
 | Nolto.social | **Blocked on a live test**: compatible according to static analysis | [docs/interop.md](docs/interop.md) ([#6](../../issues/6)) |
 

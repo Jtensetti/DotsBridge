@@ -1,5 +1,9 @@
 """Slack backend: talk to the Dot in the owner's own Slack DM with it.
 
+LIVE STATUS (2026-12-17): does not work. The Dot ignores messages that the official API posts
+with app attribution, even when they are posted as the owner. Kept for reference and in case
+the Dot's behaviour changes. Use the Dotmail (gmail) backend.
+
 Dots can be messaged in Slack once the owner connects Slack in the Dot's profile. The bridge
 uses a Slack app that the *owner* installs in their own workspace and authorizes with OAuth
 user scopes (chat:write, im:write, im:history). Messages are therefore posted as the owner,

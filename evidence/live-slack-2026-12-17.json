@@ -1,0 +1,15 @@
+{
+  "test": "dot-round-trip",
+  "date": "2026-12-17T07:17:05Z",
+  "consent": "owner requested and supplied the Slack app and token in chat on 2026-12-16/17",
+  "channel": "Slack DM with the Dot's own Slack identity (ChatGPT app), message posted as the owner via the owner's Slack app user token (chat.postMessage)",
+  "workspace": "owner's workspace (redacted)",
+  "correlation_id": "db-eb5e09e66290c9be",
+  "submitted_after_s": 0.33,
+  "result": "no_reply",
+  "waited_s": 600,
+  "control_observation": "a message typed manually by the owner in the same DM one minute earlier got two threaded Dot replies after 12 s and 21 s",
+  "difference_between_messages": "the bridge message carries app_id/bot_id of the owner's Slack app; the manual message carries none",
+  "conclusion": "the Dot does not act on owner messages posted through a third-party Slack app (presumably loop protection). The official Slack API cannot post as the user without app attribution, so the Slack path cannot work with documented APIs.",
+  "not_attempted": "posting with Slack web-client session tokens (undocumented; excluded by the project's rules)"
+}
